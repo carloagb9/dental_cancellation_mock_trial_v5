@@ -1,0 +1,235 @@
+{
+  "version": "v3",
+  "locked_params": true,
+  "modes_to_run": [
+    "MODE_A",
+    "MODE_B"
+  ],
+  "scenarios_to_run": [
+    "FAIR_INFO",
+    "PRODUCT_ADVANTAGE"
+  ],
+  "negative_controls": {
+    "identical_policy": true,
+    "fee_shuffle": true,
+    "random_rank": true
+  },
+  "iterations": 200,
+  "seed": 42,
+  "mode_a": {
+    "candidate_sources": [
+      "UNSCHEDULED"
+    ]
+  },
+  "mode_b": {
+    "candidate_sources": [
+      "UNSCHEDULED",
+      "MOVE_UP"
+    ],
+    "max_chain_depth": 6,
+    "max_gaps_total": 50,
+    "disallow_move_up_from_past": true
+  },
+  "time_model": {
+    "attempt_cost_min": 2,
+    "attempt_spacing_min": 3,
+    "time_budget_min": 18,
+    "confirm_cutoff_min_before_start": 5,
+    "no_show_detection_delay_min_distribution": {
+      "type": "triangular",
+      "min": 5,
+      "mode": 10,
+      "max": 20
+    }
+  },
+  "cancellation_model": {
+    "exclude_reserved_emergency": true,
+    "cancel_rate": {
+      "base_by_provider_role": {
+        "Dentist": 0.06,
+        "Hygienist": 0.05,
+        "Other": 0.06
+      },
+      "dow_multiplier": {
+        "Mon": 1.0,
+        "Tue": 0.95,
+        "Wed": 0.95,
+        "Thu": 1.0,
+        "Fri": 1.1,
+        "Sat": 1.2,
+        "Sun": 1.2
+      },
+      "tod_multiplier": {
+        "AM": 0.95,
+        "PM": 1.05
+      },
+      "family_multiplier": {
+        "Hygiene": 0.95,
+        "Restorative": 1.05,
+        "Surgery": 1.1,
+        "Emergency": 0.8,
+        "Other": 1.0
+      },
+      "min": 0.01,
+      "max": 0.2
+    },
+    "no_show_rate": {
+      "base_by_provider_role": {
+        "Dentist": 0.015,
+        "Hygienist": 0.01,
+        "Other": 0.012
+      },
+      "dow_multiplier": {
+        "Mon": 1.0,
+        "Tue": 0.95,
+        "Wed": 0.95,
+        "Thu": 1.0,
+        "Fri": 1.1,
+        "Sat": 1.2,
+        "Sun": 1.2
+      },
+      "tod_multiplier": {
+        "AM": 0.9,
+        "PM": 1.1
+      },
+      "family_multiplier": {
+        "Hygiene": 0.9,
+        "Restorative": 1.05,
+        "Surgery": 1.1,
+        "Emergency": 0.7,
+        "Other": 1.0
+      },
+      "min": 0.002,
+      "max": 0.06
+    },
+    "lead_time_cancel_minutes_distribution": {
+      "type": "mixture_triangular",
+      "components": [
+        {
+          "weight": 0.55,
+          "min": 60,
+          "mode": 180,
+          "max": 480
+        },
+        {
+          "weight": 0.35,
+          "min": 480,
+          "mode": 1440,
+          "max": 4320
+        },
+        {
+          "weight": 0.1,
+          "min": 10,
+          "mode": 25,
+          "max": 60
+        }
+      ]
+    },
+    "lead_time_no_show_minutes_distribution": {
+      "type": "point",
+      "value": 0
+    }
+  },
+  "eligibility_hard_constraints": {
+    "require_provider_role_match": true,
+    "require_provider_id_match_if_present": false,
+    "require_operatory_match_if_present": false,
+    "allow_partial_fill": false,
+    "duration_tolerance_min": 0,
+    "require_clinical_ready_if_present": true,
+    "require_short_notice_eligible_if_present": true,
+    "arrival_buffer_min": 15,
+    "exclude_case_statuses": [
+      "Scheduled"
+    ]
+  },
+  "scoring_soft_factors": {
+    "unused_time_penalty_start_min": 10,
+    "unused_time_penalty_slope": 0.01,
+    "tight_fit_penalty_start_min": 5,
+    "tight_fit_penalty": 0.1
+  },
+  "baseline_strategy": {
+    "recall_k_min": 2,
+    "recall_k_max": 5,
+    "shortlist_pool_cap": 30,
+    "ease_weight_revenue": 0.2,
+    "ease_weight_contactable": 0.35,
+    "ease_weight_accept": 0.25,
+    "ease_weight_response_speed": 0.2
+  },
+  "product_strategy": {
+    "min_ev_to_act": 75.0,
+    "close_call_margin": 0.15,
+    "escalate_if_close": true
+  },
+  "info_budget": {
+    "FAIR_INFO": {
+      "baseline_fields": [
+        "patient_id",
+        "case_id",
+        "revenue_usd",
+        "duration_min",
+        "provider_required",
+        "contactable_prob",
+        "accept_prob_short_notice",
+        "avg_response_min",
+        "show_prob",
+        "travel_time_min",
+        "min_notice_min",
+        "eligible_short_notice",
+        "clinical_ready",
+        "operatory_required"
+      ],
+      "product_fields": [
+        "patient_id",
+        "case_id",
+        "revenue_usd",
+        "duration_min",
+        "provider_required",
+        "contactable_prob",
+        "accept_prob_short_notice",
+        "avg_response_min",
+        "show_prob",
+        "travel_time_min",
+        "min_notice_min",
+        "eligible_short_notice",
+        "clinical_ready",
+        "operatory_required"
+      ]
+    },
+    "PRODUCT_ADVANTAGE": {
+      "baseline_fields": [
+        "patient_id",
+        "case_id",
+        "revenue_usd",
+        "duration_min",
+        "provider_required",
+        "contactable_prob",
+        "accept_prob_short_notice",
+        "avg_response_min",
+        "travel_time_min",
+        "min_notice_min",
+        "eligible_short_notice",
+        "clinical_ready",
+        "operatory_required"
+      ],
+      "product_fields": [
+        "patient_id",
+        "case_id",
+        "revenue_usd",
+        "duration_min",
+        "provider_required",
+        "contactable_prob",
+        "accept_prob_short_notice",
+        "avg_response_min",
+        "show_prob",
+        "travel_time_min",
+        "min_notice_min",
+        "eligible_short_notice",
+        "clinical_ready",
+        "operatory_required"
+      ]
+    }
+  }
+}

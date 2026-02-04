@@ -1,0 +1,6 @@
+MAIN: mean_lift=-10.2500, prob_win=0.500, invariants_ok=True
+IDENTICAL: mean_lift=0.0000, prob_win=0.000, invariants_ok=True
+FEE_SHUFFLE: mean_lift=-469.1250, prob_win=0.250, invariants_ok=True
+RANDOM_RANK: mean_lift=-341.2500, prob_win=0.250, invariants_ok=True
+PASS
+

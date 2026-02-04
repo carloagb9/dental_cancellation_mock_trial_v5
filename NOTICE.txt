@@ -1,0 +1,1 @@
+Monte Carlo dental cancellation recovery simulator. v3 adds Mode B displacement, time model, info budgets, and negative controls.
